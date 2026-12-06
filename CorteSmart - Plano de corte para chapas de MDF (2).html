@@ -1,0 +1,1170 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>CorteSmart - Plano de corte para chapas de MDF</title><meta name="description" content="Calcule o plano de corte de chapas de MDF, mova as peças, baixe em PDF e guarde seus móveis na nuvem."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%AA%9A%3C/text%3E%3C/svg%3E"></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f4; --surface:#ffffff; --fg:#17211d; --muted:#5b6b64; --line:#d5dedb;
+  --accent:#0d6b5b; --accent-fg:#ffffff; --warn:#a4380f; --sheet:#e9dcc4; --sheet-line:#b9a47c; --pl:62%;
+  --f-display:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111916; --surface:#18231f; --fg:#e7efeb; --muted:#97a8a0; --line:#2a3a34;
+  --accent:#4fc2a8; --accent-fg:#06211b; --warn:#ff9a6b; --sheet:#3a3426; --sheet-line:#6b5e43; --pl:42%; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111916; --surface:#18231f; --fg:#e7efeb; --muted:#97a8a0; --line:#2a3a34;
+  --accent:#4fc2a8; --accent-fg:#06211b; --warn:#ff9a6b; --sheet:#3a3426; --sheet-line:#6b5e43; --pl:42%; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0}
+h1{font-family:var(--f-display);font-size:26px;margin:0;letter-spacing:-.02em;text-wrap:balance;line-height:1.2}
+h2{font-family:var(--f-display);font-size:16px;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-family:var(--f-display);font-size:16px;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.sub{color:var(--muted);margin:0}
+.nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:5px;color:var(--fg);text-decoration:none;font-weight:600;border:1px solid transparent}
+.nav a:hover{border-color:var(--line)}
+.nav a[aria-current="page"]{background:var(--accent);color:var(--accent-fg)}
+.badge{font-family:var(--f-mono);font-size:11px;font-weight:500;border:1px solid currentColor;border-radius:10px;padding:0 6px;line-height:1.5}
+.nav .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:500}
+input,select{font:inherit;font-family:var(--f-mono);font-size:13px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:7px 8px;width:100%;min-width:0}
+input[type=text]{font-family:var(--f-body)}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.full{grid-column:1/-1}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:380px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;font-weight:500;padding:0 4px 6px}
+td{padding:3px 3px}
+td input,td select{padding:6px 6px}
+.c-name{width:34%}.c-n{width:16%}.c-q{width:12%}.c-g{width:20%}.c-x{width:32px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:5px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 12px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.danger{color:var(--warn);border-color:var(--warn)}
+button.x{padding:4px 8px;color:var(--muted);border-color:transparent;background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.status{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.status.dirty{color:var(--warn);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{border-left:3px solid var(--accent);padding-left:10px}
+.stat b{display:block;font-family:var(--f-display);font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.sheetcard{display:flex;flex-direction:column;gap:8px}
+.sheethead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:600}
+.sheethead span{font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--muted)}
+.left{font-size:12px;line-height:1.6}
+.left .m{font-family:var(--f-mono)}
+.left .tiny{font-size:11px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.chip{font-family:var(--f-mono);font-size:12px;border:1px solid var(--accent);border-radius:5px;padding:2px 8px}
+.chip b{color:var(--accent)}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.pl{font-family:var(--f-body);fill:var(--fg);pointer-events:none}
+.warn{border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:10px 12px;font-weight:500}
+.note{font-size:12px;color:var(--muted)}
+details summary{cursor:pointer;font-weight:600;font-family:var(--f-display)}
+pre{font-family:var(--f-mono);font-size:12px;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;margin:10px 0 0;white-space:pre}
+.listtable td,.listtable th{padding:5px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.listtable td.m{font-family:var(--f-mono);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mcard{display:flex;flex-direction:column;gap:6px}
+.mcard .meta{font-size:12px;color:var(--muted)}
+.mcard .nums{font-family:var(--f-mono);font-size:12px}
+.mcard .row{margin-top:6px}
+.mcard.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.empty{padding:28px 8px;text-align:center}
+.empty p{margin:6px 0}
+.pc{cursor:grab;touch-action:none}.pc:active{cursor:grabbing}svg.sheetsvg{user-select:none;-webkit-user-select:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;min-height:34px;font-size:13px}
+.tools .m{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.badwarn{color:var(--warn);font-weight:600;font-size:12px}
+.fields .note{margin:0}
+.help h3{margin:16px 0 4px;font-size:15px}.help p,.help li{margin:4px 0}.help ul,.help ol{padding-left:20px;margin:4px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:no-preference){svg rect.p{transition:opacity .15s}svg g:hover rect.p{opacity:.8}}
+</style>
+
+<script>window.CORTESMART_CONFIG={supabaseUrl:"https://nozaffdtbtldyvqcngpl.supabase.co",supabaseKey:"sb_publishable_pDpu2_lYYx9CeXcSB3K51Q_SwxArAaE"};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>CorteSmart</h1>
+      <p class="sub">Plano de corte para chapas de MDF. Medidas em milímetros.</p>
+    </div>
+    <nav class="nav" aria-label="Menu">
+      <a href="#plano" id="nav-plano">Plano de corte</a>
+      <a href="#moveis" id="nav-moveis">Móveis salvos <span class="badge" id="savedcount">0</span></a>
+      <a href="#moveis" id="accbtn" hidden>Entrar</a>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="newbtn">Novo móvel</button>
+      <button type="button" id="savebtn" class="primary">Salvar móvel</button>
+    </nav>
+  </header>
+
+  <div id="view-plano">
+    <div class="wrap">
+      <section class="panel help"><details id="help"><summary>Como usar o CorteSmart (guia rápido)</summary>
+<h3>Passo a passo</h3>
+<ol><li>Em <b>Chapa e serra</b>, escolha o material, o tamanho da chapa, a serra e o preço.</li>
+<li>Em <b>Peças</b>, cadastre cada peça com nome, comprimento, largura e quantidade. O botão <b>Carregar exemplo</b> mostra como fica.</li>
+<li>O plano de corte aparece ao lado e se atualiza sozinho quando você muda qualquer valor.</li>
+<li>Se achar um lugar melhor para uma peça, clique nela e arraste, ou gire (veja "Mover e girar peças").</li>
+<li>Clique em <b>Baixar PDF das chapas</b> para levar à marcenaria e salve o móvel para abrir depois.</li></ol>
+<h3>O que é cada campo</h3>
+<ul><li><b>Comprimento e largura da chapa:</b> tamanho da chapa inteira em mm. O comprimento é o sentido do veio da madeira. Uma chapa comum de MDF mede 2750 × 1850.</li>
+<li><b>Espessura da serra:</b> quanto material a lâmina ou a fresa transforma em pó. O programa deixa essa folga entre as peças. Ao escolher a serra, o valor típico é preenchido, mas confira o da sua lâmina.</li>
+<li><b>Refilo:</b> faixa descartada em cada borda da chapa, porque as bordas costumam vir irregulares. Aparece tracejada no desenho.</li>
+<li><b>Preço por chapa:</b> usado só para calcular o custo total.</li>
+<li><b>Veio:</b> <i>Pode girar</i> deixa o programa virar a peça 90° se isso economizar chapa. <i>Fixo</i> mantém o comprimento da peça no sentido do veio, para o desenho da madeira ficar na direção certa. Uma pequena linha no desenho marca as peças de veio fixo.</li></ul>
+<h3>Resumo no topo</h3>
+<ul><li><b>Chapas:</b> quantas chapas serão usadas. O "mínimo teórico" é o menor número possível se não houvesse perdas.</li>
+<li><b>Aproveitamento:</b> porcentagem da área das chapas ocupada por peças.</li>
+<li><b>Sobra e perda:</b> área não usada, somando sobras aproveitáveis, refilo e folga da serra.</li></ul>
+<h3>Sobras e rebarbas</h3>
+<ul><li>Abaixo do título de cada chapa aparecem as <b>sobras</b>: pedaços livres grandes (lados com 100 mm ou mais), no formato comprimento × largura, como uma lateral inteira que dá para reaproveitar.</li>
+<li>As sobras grandes também aparecem <b>desenhadas na chapa</b>, com contorno tracejado e a medida escrita dentro.</li>
+<li>As <b>rebarbas</b> são as faixas finas (um dos lados abaixo de 100 mm). Também são listadas, em letra menor.</li>
+<li>As medidas são reais, já descontada a espessura da serra, e se atualizam quando você move ou gira peças.</li></ul>
+<h3>Serras e máquinas</h3><ul id="helpsaws"></ul>
+<h3>Tipos de corte</h3><ul id="helpmodes"></ul>
+<h3>Mover e girar peças</h3>
+<ul><li><b>Mover:</b> clique numa peça e arraste. Ela "gruda" nas bordas da chapa e nas outras peças, já deixando a folga da serra.</li>
+<li><b>Girar:</b> com a peça selecionada, use o botão <b>Girar 90°</b> ou a tecla <b>R</b>. Girar uma peça de veio fixo mostra um aviso.</li>
+<li><b>Teclado:</b> setas movem 1 mm; com Shift movem 10 mm. Esc desmarca.</li>
+<li><b>Contorno vermelho:</b> a peça está sobrepondo outra ou saindo da chapa. Ajuste até o vermelho sumir.</li>
+<li><b>Refazer plano automático</b> descarta seus ajustes e calcula de novo. Mudar medidas, quantidades ou o tipo de corte também recalcula.</li>
+<li>Os ajustes manuais ficam salvos junto com o móvel. Depois de mexer à mão, o plano pode deixar de ser um corte de ponta a ponta, então confira a ordem de corte.</li></ul>
+<h3>PDF</h3>
+<p>O botão <b>Baixar PDF das chapas</b> gera um arquivo com uma página por chapa, desenhada como está na tela (incluindo seus ajustes), com nome e medida de cada peça e a lista de sobras.</p>
+<h3>Salvar</h3>
+<p>Dê um nome ao móvel e use <b>Salvar móvel</b>. Ele aparece em <b>Móveis salvos</b> com o plano e os ajustes feitos.</p>
+</details></section>
+
+      <section class="panel" aria-label="Resumo">
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <div class="grid">
+        <div class="stack">
+          <section class="panel">
+            <h2>Móvel</h2>
+            <div class="fields">
+              <label class="full">Nome do móvel
+                <input type="text" id="mname" value="" placeholder="Ex.: Armário de cozinha">
+              </label>
+              <label class="full">Cliente (opcional)
+                <input type="text" id="mclient" value="" placeholder="Ex.: Maria Souza">
+              </label>
+            </div>
+            <div class="row">
+              <button type="button" id="savebtn2" class="primary">Salvar móvel</button>
+              <button type="button" id="saveas">Salvar como novo</button>
+            </div>
+            <p class="status" id="savestatus" aria-live="polite"></p>
+          </section>
+
+          <section class="panel">
+            <h2>Chapa e serra</h2>
+            <div class="fields">
+              <label class="full">Material
+                <input type="text" id="mat" value="MDF branco 15 mm">
+              </label>
+              <label>Comprimento da chapa (mm)
+                <input type="number" id="sl" value="2750" min="100" step="1">
+              </label>
+              <label>Largura da chapa (mm)
+                <input type="number" id="sw" value="1850" min="100" step="1">
+              </label>
+              <label class="full">Serra / máquina
+                <select id="saw"></select>
+              </label>
+              <p class="note full" id="sawhint"></p>
+              <label>Espessura da serra (mm)
+                <input type="number" id="kerf" value="3" min="0" step="0.1">
+              </label>
+              <label>Refilo em cada borda (mm)
+                <input type="number" id="marg" value="10" min="0" step="1">
+              </label>
+              <label>Preço por chapa (R$)
+                <input type="number" id="price" value="320" min="0" step="1">
+              </label>
+              <label class="full">Tipo de corte
+                <select id="cutmode"></select>
+              </label>
+            </div>
+            <p class="note" id="modehint" style="margin:10px 0 0"></p>
+            <p class="note" style="margin:6px 0 0">O comprimento da chapa é o sentido do veio. Peças com veio fixo mantêm o comprimento nesse sentido. Peças iguais ficam juntas sempre que isso não custar uma chapa a mais.</p>
+          </section>
+
+          <section class="panel">
+            <h2>Peças <span class="note" id="partcount"></span></h2>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th class="c-name">Peça</th><th class="c-n">Compr.</th><th class="c-n">Larg.</th><th class="c-q">Qtd.</th><th class="c-g">Veio</th><th class="c-x"></th></tr></thead>
+                <tbody id="parts"></tbody>
+              </table>
+            </div>
+            <div class="row">
+              <button id="add" type="button">Adicionar peça</button>
+              <button id="example" type="button">Carregar exemplo</button>
+              <button id="clear" type="button">Limpar peças</button>
+            </div>
+            <p class="note" style="margin:10px 0 0" id="exnote">Peças de exemplo (armário de cozinha). Troque pelas suas.</p>
+          </section>
+        </div>
+
+        <div class="stack" id="out"></div>
+      </div>
+
+      <p class="note">O plano é um cálculo automático. Um marceneiro deve conferir as medidas e a ordem de corte antes de serrar.</p>
+    </div>
+  </div>
+
+  <div id="view-moveis" hidden>
+    <section class="panel" id="accpanel" hidden>
+      <h2>Sua conta</h2>
+      <div id="accout" hidden><p class="note" id="accwho" style="margin:0 0 10px"></p><button type="button" id="logout">Sair</button></div>
+      <div id="accin">
+        <p class="note" style="margin:0 0 10px">Entre para guardar seus móveis na nuvem e abri-los em qualquer aparelho. Móveis salvos neste navegador antes do login são enviados para a conta.</p>
+        <div class="fields"><label>E-mail<input type="email" id="accmail" autocomplete="email"></label><label>Senha (mínimo 6 caracteres)<input type="password" id="accpass" autocomplete="current-password"></label></div>
+        <div class="row"><button type="button" id="login" class="primary">Entrar</button><button type="button" id="signup">Criar conta</button></div>
+      </div>
+      <p class="status" id="accmsg" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+      <h2>Móveis salvos</h2>
+      <p class="note" id="storenote" style="margin:0 0 14px"></p>
+      <div id="savedlist"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var EX = [
+    {name:'Lateral',l:720,w:560,q:2,fixed:true},
+    {name:'Base',l:764,w:560,q:1,fixed:false},
+    {name:'Tampo',l:800,w:580,q:1,fixed:false},
+    {name:'Prateleira',l:764,w:540,q:3,fixed:false},
+    {name:'Porta',l:700,w:397,q:2,fixed:true},
+    {name:'Gaveta frente',l:180,w:797,q:3,fixed:true},
+    {name:'Fundo gaveta',l:500,w:760,q:3,fixed:false},
+    {name:'Lateral alta',l:2200,w:580,q:2,fixed:true},
+    {name:'Divisória',l:2168,w:560,q:1,fixed:true},
+    {name:'Rodapé',l:764,w:100,q:4,fixed:false}
+  ];
+  var SAWS=[
+    {id:'esq',n:'Esquadrejadeira (seccionadora)',k:3,d:'Máquina profissional de marcenaria. Corte reto e preciso, sempre de ponta a ponta. Combina com Guilhotina ou Faixas.'},
+    {id:'bancada',n:'Serra circular de bancada',k:3.2,d:'Serra de mesa, comum em marcenarias pequenas. Corta de ponta a ponta com guia. Combina com Guilhotina ou Faixas.'},
+    {id:'manual',n:'Serra circular manual com guia',k:2.5,d:'A mais acessível: a serra manual corre numa régua guia. Precisa de bom apoio da chapa. Combina com Guilhotina.'},
+    {id:'trilho',n:'Serra de mergulho com trilho',k:2.4,d:'Serra que desliza em trilho (Festool, Makita, Bosch). Corte limpo e permite cortes que não atravessam a chapa. Combina com Livre.'},
+    {id:'tico',n:'Serra tico-tico',k:2,d:'Boa para curvas e recortes. O corte reto é menos preciso e o acabamento é pior, então use para ajustes. Combina com Livre.'},
+    {id:'cnc',n:'Router CNC (fresa de 6 mm)',k:6,d:'Corta qualquer formato com a fresa, que remove cerca de 6 mm. Combina com Livre.'},
+    {id:'custom',n:'Outra (informe a espessura)',k:null,d:'Informe abaixo a espessura da lâmina ou fresa que você usa. Ela vira a folga entre as peças.'}
+  ];
+  var MODES=[
+    {id:'g',n:'Guilhotina automática (esquadrejadeira)',s:'guilhotina',d:'Só cortes de ponta a ponta, como a esquadrejadeira faz. O programa escolhe a ordem para gastar menos chapas e juntar peças iguais.'},
+    {id:'fl',n:'Faixas no comprimento (2 estágios)',s:'faixas no comprimento',d:'Corta primeiro faixas no sentido do comprimento da chapa e depois divide cada faixa em peças. Rotina mais simples e previsível para o operador.'},
+    {id:'fw',n:'Faixas na largura (2 estágios)',s:'faixas na largura',d:'Corta primeiro faixas no sentido da largura da chapa e depois divide cada faixa em peças. Útil quando há muitas peças compridas.'},
+    {id:'m',n:'Livre (maior aproveitamento)',s:'livre',d:'Aproveita mais a chapa, mas pode pedir cortes que não atravessam o painel (serra de mergulho, tico-tico ou CNC).'}
+  ];
+  var CFG_IDS = ['mat','sl','sw','kerf','marg','price','cutmode','saw'];
+  var DEFAULT_CFG = {saw:'esq',mat:'MDF branco 15 mm',sl:2750,sw:1850,kerf:3,marg:10,price:320,cutmode:'g'};
+  var EX_NAME = 'Armário de cozinha (exemplo)';
+  var $ = function(id){return document.getElementById(id)};
+  function copy(o){ return JSON.parse(JSON.stringify(o)); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+
+  /* ---------- estado ---------- */
+  var parts = copy(EX), isExample = true;
+  var cur = {id:null, savedAt:null}, dirty = false, lastSummary = null;
+  var items = {};
+  var store = {db:null, uid:null, path:null};
+  var pendingDelete = null, pendingTimer = null;
+  var cache=null,pendingLayout=null,sel=null,CF=null,curRes=null,drag=null,nudgeT=null;
+  var draft = null;
+  try{ draft = JSON.parse(localStorage.getItem('cortesmart.draft')||'null'); }catch(e){}
+  if(!draft){ try{ var old=JSON.parse(localStorage.getItem('cortesmart.parts')||'null'); if(old&&old.length) draft={parts:old,name:'',client:'',config:{},dirty:false,id:null}; }catch(e){} }
+  var initName = EX_NAME, initClient = '', initCfg = DEFAULT_CFG;
+  if(draft && draft.parts){
+    parts = draft.parts; isExample = false; cur.id = draft.id||null; cur.savedAt = draft.savedAt||null; dirty = !!draft.dirty;
+    initName = draft.name||''; initClient = draft.client||''; initCfg = Object.assign({},DEFAULT_CFG,draft.config||{}); pendingLayout = parseL(draft.layout);
+  }
+
+  function getConfig(){
+    var c={}; CFG_IDS.forEach(function(id){ var v=$(id).value; c[id]=(id==='mat'||id==='cutmode'||id==='saw')?v:(parseFloat(v)||0); }); return c;
+  }
+  function setConfig(c){
+    c=Object.assign({},DEFAULT_CFG,c||{});
+    var sw=SAWS.filter(function(x){return x.id===c.saw})[0];
+    if(!sw||(sw.k!=null&&sw.k!==+c.kerf)) c.saw=(SAWS.filter(function(x){return x.k===+c.kerf})[0]||{id:'custom'}).id;
+    if(!MODES.some(function(x){return x.id===c.cutmode})) c.cutmode='g';
+    CFG_IDS.forEach(function(id){ $(id).value=c[id]; }); updateHints();
+  }
+  function sawObj(){ return SAWS.filter(function(x){return x.id===$('saw').value})[0]||SAWS[SAWS.length-1]; }
+  function modeObj(){ return MODES.filter(function(x){return x.id===$('cutmode').value})[0]||MODES[0]; }
+  function updateHints(){
+    var sw=sawObj(), md=modeObj(), t=sw.d;
+    if((sw.id==='esq'||sw.id==='bancada'||sw.id==='manual')&&md.id==='m') t+=' Atenção: esta serra não faz cortes que não atravessam a chapa. Prefira Guilhotina ou Faixas.';
+    $('sawhint').textContent=t; $('modehint').textContent=md.d;
+  }
+
+  function persistDraft(){
+    try{ localStorage.setItem('cortesmart.draft', JSON.stringify({id:cur.id,savedAt:cur.savedAt,name:$('mname').value,client:$('mclient').value,config:getConfig(),parts:parts,dirty:dirty,layout:layoutStr()})); }catch(e){}
+  }
+  function fmtDate(iso){ try{ return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+  function refreshStatus(){
+    var el=$('savestatus'); el.classList.toggle('dirty',dirty);
+    if(dirty) el.textContent = cur.id ? 'Alterações não salvas neste móvel.' : 'Este móvel ainda não foi salvo.';
+    else if(cur.id && cur.savedAt) el.textContent = 'Salvo em '+fmtDate(cur.savedAt)+'.';
+    else el.textContent = 'Este móvel ainda não foi salvo.';
+    $('saveas').hidden = !cur.id;
+  }
+  function markDirty(){ dirty=true; isExample=false; $('exnote').hidden=true; persistDraft(); refreshStatus(); }
+  function setStatusMsg(msg,warn){ var el=$('savestatus'); el.textContent=msg; el.classList.toggle('dirty',!!warn); }
+
+  function renderParts(){
+    var h='';
+    parts.forEach(function(p,i){
+      h+='<tr data-i="'+i+'">'
+       +'<td><input type="text" id="pn'+i+'" data-k="name" value="'+esc(p.name)+'" aria-label="Nome da peça"></td>'
+       +'<td><input type="number" id="pl'+i+'" data-k="l" value="'+p.l+'" min="1" aria-label="Comprimento"></td>'
+       +'<td><input type="number" id="pw'+i+'" data-k="w" value="'+p.w+'" min="1" aria-label="Largura"></td>'
+       +'<td><input type="number" id="pq'+i+'" data-k="q" value="'+p.q+'" min="1" aria-label="Quantidade"></td>'
+       +'<td><select id="pf'+i+'" data-k="fixed" aria-label="Veio"><option value="0"'+(p.fixed?'':' selected')+'>Pode girar</option><option value="1"'+(p.fixed?' selected':'')+'>Fixo</option></select></td>'
+       +'<td><button type="button" class="x" data-del="'+i+'" aria-label="Remover peça">✕</button></td></tr>';
+    });
+    $('parts').innerHTML=h;
+    var n=parts.reduce(function(a,p){return a+(+p.q||0)},0);
+    $('partcount').textContent='· '+parts.length+' tipos, '+n+' unidades';
+  }
+
+  /* ---------- otimizador ---------- */
+  var mode='g';
+  function eq(a,b){ return Math.abs(a-b)<1e-6; }
+
+  function expand(){
+    var list=[], sigs={}, si=0;
+    parts.forEach(function(p,i){
+      var l=+p.l,w=+p.w,q=Math.floor(+p.q);
+      if(!(l>0&&w>0&&q>0)) return;
+      var name=p.name||('Peça '+(i+1));
+      var key=name+'|'+l+'|'+w+'|'+(p.fixed?1:0);
+      if(!(key in sigs)) sigs[key]=si++;
+      for(var k=0;k<q;k++) list.push({pid:i,name:name,l:l,w:w,fixed:!!p.fixed,n:k+1,sig:sigs[key]});
+    });
+    return list;
+  }
+
+  function touches(a,b){
+    var ox=Math.min(a.x+a.pw,b.x+b.pw)-Math.max(a.x,b.x);
+    var oy=Math.min(a.y+a.ph,b.y+b.ph)-Math.max(a.y,b.y);
+    return ((eq(a.x+a.pw,b.x)||eq(b.x+b.pw,a.x))&&oy>0.5)||((eq(a.y+a.ph,b.y)||eq(b.y+b.ph,a.y))&&ox>0.5);
+  }
+
+  function mergeFree(fr){
+    var again=true;
+    while(again){
+      again=false;
+      outer:
+      for(var i=0;i<fr.length;i++){
+        for(var j=i+1;j<fr.length;j++){
+          var a=fr[i],b=fr[j];
+          if(eq(a.x,b.x)&&eq(a.w,b.w)&&(eq(a.y+a.h,b.y)||eq(b.y+b.h,a.y))){
+            a.y=Math.min(a.y,b.y); a.h+=b.h; fr.splice(j,1); again=true; break outer;
+          }
+          if(eq(a.y,b.y)&&eq(a.h,b.h)&&(eq(a.x+a.w,b.x)||eq(b.x+b.w,a.x))){
+            a.x=Math.min(a.x,b.x); a.w+=b.w; fr.splice(j,1); again=true; break outer;
+          }
+        }
+      }
+    }
+  }
+  function splitMax(free,x,y,w,h){
+    var out=[];
+    free.forEach(function(f){
+      if(x>=f.x+f.w-1e-9||x+w<=f.x+1e-9||y>=f.y+f.h-1e-9||y+h<=f.y+1e-9){ out.push(f); return; }
+      if(x>f.x) out.push({x:f.x,y:f.y,w:x-f.x,h:f.h});
+      if(x+w<f.x+f.w) out.push({x:x+w,y:f.y,w:f.x+f.w-(x+w),h:f.h});
+      if(y>f.y) out.push({x:f.x,y:f.y,w:f.w,h:y-f.y});
+      if(y+h<f.y+f.h) out.push({x:f.x,y:y+h,w:f.w,h:f.y+f.h-(y+h)});
+    });
+    out=out.filter(function(f){return f.w>0.5&&f.h>0.5});
+    var res=[];
+    for(var i=0;i<out.length;i++){
+      var a=out[i], inside=false;
+      for(var j=0;j<out.length&&!inside;j++){
+        if(i===j) continue;
+        var b=out[j];
+        if(a.x>=b.x-1e-9&&a.y>=b.y-1e-9&&a.x+a.w<=b.x+b.w+1e-9&&a.y+a.h<=b.y+b.h+1e-9){
+          var same=eq(a.x,b.x)&&eq(a.y,b.y)&&eq(a.w,b.w)&&eq(a.h,b.h);
+          if(!same||j<i) inside=true;
+        }
+      }
+      if(!inside) res.push(a);
+    }
+    return res;
+  }
+
+  function pack(list,W,H,kerf,heur,split,gw){
+    var sheets=[], unplaced=[];
+    function newSheet(){ var s={free:[{x:0,y:0,w:W+kerf,h:H+kerf}],placed:[]}; sheets.push(s); return s; }
+    for(var a=0;a<list.length;a++){
+      var p=list[a];
+      var best=null;
+      var tries=[[p.l,p.w,false]]; if(!p.fixed && p.l!==p.w) tries.push([p.w,p.l,true]);
+      var search=function(){
+        for(var si=0;si<sheets.length;si++){
+          var fr=sheets[si].free, pl=sheets[si].placed;
+          for(var fi=0;fi<fr.length;fi++){
+            var f=fr[fi];
+            for(var t=0;t<tries.length;t++){
+              var pw=tries[t][0]+kerf, ph=tries[t][1]+kerf;
+              if(pw<=f.w+1e-9 && ph<=f.h+1e-9){
+                var sc = heur===0 ? Math.min(f.w-pw,f.h-ph) : (f.w*f.h-pw*ph);
+                if(gw){
+                  var cand={x:f.x,y:f.y,pw:pw,ph:ph};
+                  for(var q=0;q<pl.length;q++){
+                    if(pl[q].p.sig===p.sig && touches(cand,pl[q])){ sc -= heur===0 ? 0.4*Math.min(pw,ph) : 0.4*pw*ph; break; }
+                  }
+                }
+                var sc2 = Math.max(f.w-pw,f.h-ph);
+                if(!best || sc<best.sc-1e-9 || (Math.abs(sc-best.sc)<1e-9 && sc2<best.sc2)){
+                  best={si:si,fi:fi,t:t,sc:sc,sc2:sc2,pw:pw,ph:ph};
+                }
+              }
+            }
+          }
+        }
+      };
+      search();
+      if(!best){
+        newSheet(); search();
+        if(!best){ sheets.pop(); unplaced.push(p); continue; }
+      }
+      var sh=sheets[best.si], f=sh.free[best.fi], tr=tries[best.t];
+      sh.placed.push({x:f.x,y:f.y,w:tr[0],h:tr[1],pw:best.pw,ph:best.ph,rot:tr[2],p:p});
+      if(mode==='m'){
+        sh.free=splitMax(sh.free,f.x,f.y,best.pw,best.ph);
+      } else {
+        sh.free.splice(best.fi,1);
+        var lw=f.w-best.pw, lh=f.h-best.ph, r,b;
+        var horiz = split===0 ? (lw<lh) : (lw>=lh);
+        if(horiz){ r={x:f.x+best.pw,y:f.y,w:lw,h:best.ph}; b={x:f.x,y:f.y+best.ph,w:f.w,h:lh}; }
+        else { r={x:f.x+best.pw,y:f.y,w:lw,h:f.h}; b={x:f.x,y:f.y+best.ph,w:best.pw,h:lh}; }
+        if(r.w>0.5&&r.h>0.5) sh.free.push(r);
+        if(b.w>0.5&&b.h>0.5) sh.free.push(b);
+        mergeFree(sh.free);
+      }
+    }
+    return {sheets:sheets,unplaced:unplaced};
+  }
+
+  function groupScore(res){
+    var g=0;
+    res.sheets.forEach(function(sh){
+      var pl=sh.placed;
+      for(var i=0;i<pl.length;i++) for(var j=i+1;j<pl.length;j++){
+        if(pl[i].p.sig===pl[j].p.sig && touches(pl[i],pl[j])) g++;
+      }
+    });
+    return g;
+  }
+  function quality(res,wg){
+    var n=res.sheets.length, big=0;
+    if(n){ res.sheets[n-1].free.forEach(function(f){ big=Math.max(big,f.w*f.h); }); }
+    return n*1e15 - (wg?groupScore(res)*wg:0) - big;
+  }
+  function rng(seed){ return function(){ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; } }
+
+  function optimize(list,W,H,kerf){
+    var keys=[
+      function(p){return p.l*p.w},
+      function(p){return Math.max(p.l,p.w)},
+      function(p){return p.l},
+      function(p){return p.w},
+      function(p){return p.l+p.w}
+    ];
+    var best=null, wg=0;
+    function consider(order,h,s,g){
+      var r=pack(order,W,H,kerf,h,s,g), q=quality(r,wg);
+      var better = !best || r.unplaced.length<best.r.unplaced.length || (r.unplaced.length===best.r.unplaced.length && q<=best.q);
+      if(better) best={r:r,q:q,order:order,h:h,s:s,g:g};
+    }
+    keys.forEach(function(k){ [0,1].forEach(function(h){ [0,1].forEach(function(s){ [0,1].forEach(function(g){
+      consider(list.slice().sort(function(a,b){return (k(b)-k(a))||(a.sig-b.sig)}),h,s,g);
+    });});});});
+    var rand=rng(12345), iters = list.length>120?120:400;
+    for(var i=0;i<iters;i++){
+      var k=keys[Math.floor(rand()*keys.length)];
+      var byGroup=rand()<0.5, noise={};
+      list.forEach(function(p){ if(byGroup){ if(!(p.sig in noise)) noise[p.sig]=rand(); } });
+      var noisy=list.map(function(p){return {p:p,v:k(p)*(1+(byGroup?noise[p.sig]:rand())*0.35)}}).sort(function(a,b){return (b.v-a.v)||(a.p.sig-b.p.sig)}).map(function(o){return o.p});
+      consider(noisy,Math.floor(rand()*2),Math.floor(rand()*2),rand()<0.7?1:0);
+    }
+    var cnt=list.length, gmove=0.1;
+    function refine(ms){
+    var t0=Date.now();
+    while(cnt>1 && Date.now()-t0<ms){
+      var o=best.order.slice();
+      if(rand()<gmove){
+        var pick=o[Math.floor(rand()*cnt)].sig, grp=[], rest=[];
+        o.forEach(function(x){ (x.sig===pick?grp:rest).push(x); });
+        var pos=Math.floor(rand()*(rest.length+1));
+        o=rest.slice(0,pos).concat(grp,rest.slice(pos));
+      } else {
+        var moves=1+Math.floor(rand()*3);
+        for(var mv=0;mv<moves;mv++){
+          var ia=Math.floor(rand()*cnt), ib=Math.floor(rand()*cnt);
+          if(rand()<0.5){ var tmp=o[ia]; o[ia]=o[ib]; o[ib]=tmp; }
+          else { var it=o.splice(ia,1)[0]; o.splice(ib,0,it); }
+        }
+      }
+      consider(o,best.h,best.s,best.g);
+      if(rand()<0.1) consider(o,1-best.h,best.s,best.g);
+      if(rand()<0.1) consider(o,best.h,best.s,1-best.g);
+    }
+    }
+    refine(700);
+    wg=1e9; gmove=0.4; best.q=quality(best.r,wg);
+    refine(600);
+    return best.r;
+  }
+
+  /* ---------- faixas (corte em 2 estágios) ---------- */
+  function shelfPack(list,W,H,kerf,vert,pref){
+    var A=(vert?H:W)+kerf, B=(vert?W:H)+kerf, sheets=[], unplaced=[], ok=[];
+    list.forEach(function(p){
+      var os=[[p.l,p.w,false]]; if(!p.fixed&&p.l!==p.w) os.push([p.w,p.l,true]);
+      os=os.map(function(t){ return {t:t,al:(vert?t[1]:t[0])+kerf,ac:(vert?t[0]:t[1])+kerf}; }).filter(function(o){return o.al<=A+1e-9&&o.ac<=B+1e-9});
+      if(!os.length){ unplaced.push(p); return; }
+      os.sort(function(a,b){return pref?b.al-a.al:a.ac-b.ac}); ok.push({p:p,o:os[0]});
+    });
+    ok.sort(function(a,b){return (b.o.ac-a.o.ac)||(a.p.sig-b.p.sig)||(b.o.al-a.o.al)});
+    function put(sh,row,it){ var o=it.o; sh.placed.push({x:vert?row.pos:row.used,y:vert?row.used:row.pos,w:o.t[0],h:o.t[1],pw:o.t[0]+kerf,ph:o.t[1]+kerf,rot:o.t[2],p:it.p}); row.used+=o.al; }
+    ok.forEach(function(it){
+      var o=it.o, done=false;
+      for(var si=0;si<sheets.length&&!done;si++){
+        var sh=sheets[si];
+        for(var r=0;r<sh.rows.length;r++){ var row=sh.rows[r]; if(o.ac<=row.ac+1e-9&&row.used+o.al<=A+1e-9){ put(sh,row,it); done=true; break; } }
+        if(!done&&sh.next+o.ac<=B+1e-9){ var nr={pos:sh.next,ac:o.ac,used:0}; sh.rows.push(nr); sh.next+=o.ac; put(sh,nr,it); done=true; }
+      }
+      if(!done){ var ns={rows:[],placed:[],free:[],next:o.ac}; var r2={pos:0,ac:o.ac,used:0}; ns.rows.push(r2); sheets.push(ns); put(ns,r2,it); }
+    });
+    return {sheets:sheets,unplaced:unplaced};
+  }
+  function shelfOpt(list,W,H,kerf,vert){
+    var best=null;
+    [0,1].forEach(function(pf){ var r=shelfPack(list,W,H,kerf,vert,pf); if(!best||r.unplaced.length<best.unplaced.length||(r.unplaced.length===best.unplaced.length&&r.sheets.length<best.sheets.length)) best=r; });
+    return best;
+  }
+
+  /* ---------- layout salvo e ajustes manuais ---------- */
+  function parseL(t){ try{ return t?JSON.parse(t):null; }catch(e){ return null; } }
+  function serializeLayout(){
+    if(!cache) return null;
+    return {k:cache.key,u:cache.res.unplaced.length,s:cache.res.sheets.map(function(sh){ return sh.placed.map(function(q){ return [q.p.pid,q.p.n,Math.round(q.x*10)/10,Math.round(q.y*10)/10,q.rot?1:0]; }); })};
+  }
+  function layoutStr(){ var l=serializeLayout(); return l?JSON.stringify(l):null; }
+  function restoreLayout(L,list,kerf){
+    try{
+      var map={}, used={}, sheets=[];
+      list.forEach(function(p){ map[p.pid+'-'+p.n]=p; });
+      for(var a=0;a<L.s.length;a++){
+        var sh={free:[],placed:[]};
+        for(var i=0;i<L.s[a].length;i++){
+          var e=L.s[a][i], k=e[0]+'-'+e[1], p=map[k]; if(!p||used[k]) return null; used[k]=1;
+          var r=!!e[4], w=r?p.w:p.l, h=r?p.l:p.w;
+          sh.placed.push({x:e[2],y:e[3],w:w,h:h,pw:w+kerf,ph:h+kerf,rot:r,p:p});
+        }
+        sheets.push(sh);
+      }
+      var un=list.filter(function(p){ return !used[p.pid+'-'+p.n]; });
+      return un.length===L.u?{sheets:sheets,unplaced:un}:null;
+    }catch(e){ return null; }
+  }
+  function bad(sh){
+    var b={}, p=sh.placed, k=CF.kerf, E=1e-6;
+    for(var i=0;i<p.length;i++){
+      var a=p[i];
+      if(a.x<-E||a.y<-E||a.x+a.pw>CF.uw+k+E||a.y+a.ph>CF.uh+k+E) b[i]=1;
+      for(var j=i+1;j<p.length;j++){
+        var c=p[j];
+        if(Math.min(a.x+a.pw,c.x+c.pw)-Math.max(a.x,c.x)>E&&Math.min(a.y+a.ph,c.y+c.ph)-Math.max(a.y,c.y)>E){ b[i]=1; b[j]=1; }
+      }
+    }
+    return b;
+  }
+  function snap(sh,i,x,y,q){
+    var T=Math.max(CF.W,CF.H)/120, k=CF.kerf, cx=[0,CF.uw+k-q.pw], cy=[0,CF.uh+k-q.ph];
+    sh.placed.forEach(function(o,j){ if(j===i) return; cx.push(o.x,o.x+o.pw,o.x-q.pw,o.x+o.pw-q.pw); cy.push(o.y,o.y+o.ph,o.y-q.ph,o.y+o.ph-q.ph); });
+    function best(v,c,lo,hi){
+      v=Math.max(lo,Math.min(hi,v)); var b=null,d=T;
+      c.forEach(function(t){ if(Math.abs(t-v)<d){ d=Math.abs(t-v); b=t; } });
+      return b===null?Math.round(v):Math.round(b*10)/10;
+    }
+    return {x:best(x,cx,-q.pw*0.5,CF.uw+k-q.pw*0.5),y:best(y,cy,-q.ph*0.5,CF.uh+k-q.ph*0.5)};
+  }
+  function svgPt(sv,e){ var p=sv.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; var r=p.matrixTransform(sv.getScreenCTM().inverse()); return {x:r.x-CF.m,y:r.y-CF.m}; }
+  function select(n){ var old=sel; sel=n; [old,n].forEach(function(x){ if(x&&curRes&&curRes.sheets[x.s]) refreshSheet(x.s); }); }
+  function rotateSel(){
+    if(!sel||!curRes) return;
+    var q=curRes.sheets[sel.s]&&curRes.sheets[sel.s].placed[sel.i]; if(!q||q.p.l===q.p.w) return;
+    var cx=q.x+q.pw/2, cy=q.y+q.ph/2, t=q.w; q.w=q.h; q.h=t; t=q.pw; q.pw=q.ph; q.ph=t; q.rot=!q.rot;
+    q.x=Math.max(0,Math.min(Math.round(cx-q.pw/2),CF.uw+CF.kerf-q.pw)); q.y=Math.max(0,Math.min(Math.round(cy-q.ph/2),CF.uh+CF.kerf-q.ph));
+    markDirty(); run();
+  }
+  function refreshSheet(si){
+    var sv=document.querySelector('svg.sheetsvg[data-s="'+si+'"]'); if(sv&&curRes.sheets[si]) sv.innerHTML=sheetInner(curRes.sheets[si],si);
+    var l=$('left'+si); if(l&&curRes.sheets[si]) l.innerHTML=leftHtml(curRes.sheets[si]);
+    var t=$('tools'+si); if(t) t.innerHTML=toolbar(si);
+  }
+
+  /* ---------- sobras e rebarbas ---------- */
+  function leftovers(sh){
+    var k=CF.kerf, EW=CF.uw+k, EH=CF.uh+k, free=[{x:0,y:0,w:EW,h:EH}], out=[];
+    sh.placed.forEach(function(q){ free=splitMax(free,q.x,q.y,q.pw,q.ph); });
+    while(free.length){
+      var bi=0; free.forEach(function(f,i){ if(f.w*f.h>free[bi].w*free[bi].h) bi=i; });
+      var f=free[bi];
+      var rw=f.w-(f.x+f.w>=EW-1e-6?k:0), rh=f.h-(f.y+f.h>=EH-1e-6?k:0);
+      if(rw>=1&&rh>=1) out.push({a:Math.max(rw,rh),b:Math.min(rw,rh),x:f.x,y:f.y,w:rw,h:rh});
+      free=splitMax(free,f.x,f.y,f.w,f.h);
+    }
+    return out;
+  }
+  function lf(v){ return String(Math.round(v*10)/10).replace('.',','); }
+  function leftSplit(sh){
+    var big=[], small=[];
+    leftovers(sh).sort(function(x,y){return y.a*y.b-x.a*x.b}).forEach(function(r){ (r.b>=100?big:small).push(r); });
+    return {big:big,small:small};
+  }
+  function leftHtml(sh){
+    var s=leftSplit(sh), h='<div><b>Sobras aproveitáveis</b> <span class="tiny">(pedaços grandes, em mm: lado maior × lado menor; as letras são as mesmas do desenho)</span></div>';
+    if(s.big.length) h+='<div class="chips">'+s.big.map(function(r,i){ return '<span class="chip"><b>'+String.fromCharCode(65+i)+'</b> '+lf(r.a)+' × '+lf(r.b)+' mm <span class="tiny">· '+fmt(r.a*r.b/1e6,2)+' m²</span></span>'; }).join('')+'</div>';
+    else h+='<div class="tiny" style="margin:2px 0 6px">Nenhuma sobra grande nesta chapa.</div>';
+    function grp(list){
+      var g={}, ord=[];
+      list.forEach(function(r){ var k=lf(r.a)+' × '+lf(r.b); if(!g[k]){ g[k]=0; ord.push(k); } g[k]++; });
+      return ord.length?ord.map(function(k){ return '<span class="m">'+k+(g[k]>1?' (×'+g[k]+')':'')+'</span>'; }).join(' · '):'nenhuma';
+    }
+    var mid=(CF.uh+CF.kerf)/2;
+    var V=s.small.filter(function(r){return r.h>r.w}), HZ=s.small.filter(function(r){return r.h<=r.w});
+    var T=HZ.filter(function(r){return r.y+r.h/2<mid}), B=HZ.filter(function(r){return r.y+r.h/2>=mid});
+    h+='<div class="tiny" style="margin-top:2px"><b>Corte da serra:</b> cada corte consome '+lf(CF.kerf)+' mm (linhas vermelhas finas no desenho). As rebarbas aparecem em amarelo.</div><div class="tiny" style="margin-top:2px"><b>Rebarbas</b> (faixas finas, sem uso, em mm):</div>'
+      +'<div class="tiny">↕ <b>Vertical:</b> '+grp(V)+'</div>'
+      +'<div class="tiny">↔ <b>Horizontal em cima:</b> '+grp(T)+'</div>'
+      +'<div class="tiny">↔ <b>Horizontal embaixo:</b> '+grp(B)+'</div>';
+    return h;
+  }
+  function leftHtmlOld(sh){
+    var s=leftSplit(sh);
+    function t(r){ return '<span class="m">'+lf(r.a)+' × '+lf(r.b)+'</span>'; }
+    return '<b>Sobras:</b> '+(s.big.length?s.big.map(t).join(' · '):'nenhuma grande')
+      +'<div class="tiny"><b>Rebarbas:</b> '+(s.small.length?s.small.map(t).join(' · '):'nenhuma')+' <span>(mm, já descontada a serra)</span></div>';
+  }
+  function leftText(sh){
+    var s=leftSplit(sh);
+    function t(r){ return lf(r.a)+' x '+lf(r.b); }
+    return 'Sobras: '+(s.big.length?s.big.map(t).join(' | '):'nenhuma grande')+'\nRebarbas: '+(s.small.length?s.small.map(t).join(' | '):'nenhuma');
+  }
+
+  function toolbar(si){
+    var sh=curRes.sheets[si], nb=Object.keys(bad(sh)).length, h='';
+    var q=sel&&sel.s===si?sh.placed[sel.i]:null;
+    if(q){
+      h='<b>'+esc(q.p.name)+'</b> <span class="m">'+q.p.l+' × '+q.p.w+' · x '+Math.round(CF.m+q.x)+' y '+Math.round(CF.m+q.y)+(q.rot?' · girada':'')+'</span>'
+       +(q.p.l===q.p.w?'':' <button type="button" data-rot="1">Girar 90° (R)</button>')
+       +(q.p.fixed&&q.rot?' <span class="badwarn">Atenção: peça de veio fixo girada</span>':'');
+    } else h='<span class="note">Clique numa peça para selecionar. Arraste para mover. Gire com o botão ou a tecla R.</span>';
+    if(nb) h+=' <span class="badwarn">'+nb+' peça'+(nb>1?'s':'')+' sobreposta'+(nb>1?'s':'')+' ou fora da chapa (contorno vermelho)</span>';
+    return h;
+  }
+
+  /* ---------- PDF ---------- */
+  function hsl2rgb(h,s,l){
+    s/=100; l/=100; var a=s*Math.min(l,1-l);
+    function f(n){ var k=(n+h/30)%12; return Math.round((l-a*Math.max(-1,Math.min(k-3,Math.min(9-k,1))))*255); }
+    return [f(0),f(8),f(4)];
+  }
+  function exportPdf(){
+    var msg=$('pdfmsg');
+    if(!window.jspdf){ msg.textContent='A biblioteca de PDF não carregou. Verifique a conexão e recarregue a página.'; return; }
+    if(!curRes||!curRes.sheets.length){ msg.textContent='Não há chapas para exportar.'; return; }
+    msg.textContent='Gerando PDF…';
+    var doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}), PW=297, PH=210, mg=10, n=curRes.sheets.length;
+    var title=$('mname').value.trim()||'Plano de corte', cl=$('mclient').value.trim();
+    curRes.sheets.forEach(function(sh,si){
+      if(si) doc.addPage();
+      var a=0; sh.placed.forEach(function(q){ a+=q.p.l*q.p.w; });
+      doc.setTextColor(23,33,29); doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.text('CorteSmart · '+title,mg,mg+4);
+      doc.setFont('helvetica','normal'); doc.setFontSize(9);
+      doc.text((cl?'Cliente: '+cl+'  |  ':'')+'Material: '+$('mat').value+'  |  Chapa '+CF.W+' × '+CF.H+' mm  |  Serra: '+sawObj().n+' ('+CF.kerf+' mm)  |  Refilo: '+CF.m+' mm',mg,mg+10);
+      doc.setFont('helvetica','bold'); doc.text('Chapa '+(si+1)+' de '+n,mg,mg+15);
+      doc.setFont('helvetica','normal'); doc.text(fmt(a/(CF.W*CF.H)*100,1)+'% aproveitada · '+sh.placed.length+' peças · corte: '+modeObj().s,mg+28,mg+15);
+      var ls=leftSplit(sh);
+      function lt(r){ return lf(r.a)+' x '+lf(r.b); }
+      doc.setFontSize(8);
+      doc.text('Sobras: '+(ls.big.length?ls.big.map(lt).join('  |  '):'nenhuma grande')+'   ·   Rebarbas: '+(ls.small.length?ls.small.map(lt).join('  |  '):'nenhuma'),mg,mg+19,{maxWidth:PW-2*mg});
+      var y0=mg+23, sc=Math.min((PW-2*mg)/CF.W,(PH-y0-mg-6)/CF.H);
+      doc.setFillColor(233,220,196); doc.setDrawColor(185,164,124); doc.setLineWidth(0.3); doc.rect(mg,y0,CF.W*sc,CF.H*sc,'FD');
+      if(CF.m>0){ doc.setLineDashPattern([1,1],0); doc.setLineWidth(0.15); doc.rect(mg+CF.m*sc,y0+CF.m*sc,(CF.W-2*CF.m)*sc,(CF.H-2*CF.m)*sc,'S'); doc.setLineDashPattern([],0); }
+      CF_bad=bad(sh);
+      sh.placed.forEach(function(q,i){
+        var x=mg+(CF.m+q.x)*sc, y=y0+(CF.m+q.y)*sc, bw=q.w*sc, bh=q.h*sc, c=hsl2rgb(hue(q.p.sig),45,62);
+        doc.setFillColor(c[0],c[1],c[2]); if(CF_bad[i]) doc.setDrawColor(164,56,15); else doc.setDrawColor(70,80,75);
+        doc.setLineWidth(CF_bad[i]?0.5:0.2); doc.rect(x,y,bw,bh,'FD');
+        var t1=q.p.name, t2=q.p.l+' × '+q.p.w, vert=bh>bw*1.3, along=vert?bh:bw, across=vert?bw:bh, cx=x+bw/2, cy=y+bh/2;
+        doc.setTextColor(23,33,29);
+        for(var fz=8;fz>=3.5;fz-=0.5){
+          doc.setFontSize(fz); var lh=fz*0.3528, w1=doc.getTextWidth(t1), w2=doc.getTextWidth(t2), two=across>=lh*2.6;
+          if(Math.max(w1,two?w2:0)<=along-1.2&&across>=lh*1.5){
+            doc.setFont('helvetica','bold');
+            if(vert){
+              doc.text(t1,cx+(two?-lh*0.1:lh*0.33),cy+doc.getTextWidth(t1)/2,{angle:90});
+              if(two){ doc.setFont('helvetica','normal'); doc.text(t2,cx+lh*1.0,cy+w2/2,{angle:90}); }
+            } else {
+              doc.text(t1,cx-w1/2,two?cy-lh*0.1:cy+lh*0.33);
+              if(two){ doc.setFont('helvetica','normal'); doc.text(t2,cx-w2/2,cy+lh*1.0); }
+            }
+            doc.setFont('helvetica','normal'); break;
+          }
+        }
+      });
+      doc.setFontSize(7.5); doc.setTextColor(91,107,100);
+      doc.text('Medidas em mm. Peças de veio fixo mantêm o comprimento no sentido do comprimento da chapa. Plano automático: um marceneiro deve conferir as medidas antes de serrar.',mg,PH-mg+2);
+    });
+    var fname=(title.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'plano-de-corte')+'.pdf';
+    function local(){ doc.save(fname); msg.textContent='PDF gerado: '+fname; }
+    if(!(window.claude&&window.claude.use)){ local(); return; }
+    window.claude.use('downloads').then(function(d){
+      if(!d){ local(); return; }
+      return d.save({filename:fname,data:doc.output('arraybuffer')}).then(function(){ msg.textContent='PDF salvo ('+n+' chapa'+(n===1?'':'s')+').'; });
+    }).catch(function(err){ msg.textContent=(err&&err.code==='declined')?'Download cancelado.':'Não foi possível baixar o PDF.'; });
+  }
+  var CF_bad={};
+
+  /* ---------- desenho ---------- */
+  function hue(sig){ return (sig*47+160)%360; }
+function sheetInner(sh,si){
+    var W=CF.W,H=CF.H,m=CF.m,fs=Math.max(W,H)/95,bd=bad(sh);
+    var svg='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="var(--sheet)" stroke="var(--sheet-line)" stroke-width="'+(fs*0.18)+'"/>';
+    if(m>0) svg+='<rect x="'+m+'" y="'+m+'" width="'+(W-2*m)+'" height="'+(H-2*m)+'" fill="none" stroke="var(--sheet-line)" stroke-width="'+(fs*0.1)+'" stroke-dasharray="'+(fs*0.6)+' '+(fs*0.5)+'"/>';
+    leftSplit(sh).big.forEach(function(r,ri){
+      var x=m+r.x,y=m+r.y,w=r.w,h=r.h,vert=h>w*1.3,along=vert?h:w,across=vert?w:h,cx=x+w/2,cy=y+h/2,tf=vert?' transform="rotate(-90 '+cx+' '+cy+')"':'';
+      svg+='<g><title>Sobra '+lf(r.a)+' × '+lf(r.b)+' mm</title><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="'+(fs*0.18)+'" stroke-dasharray="'+(fs*0.9)+' '+(fs*0.6)+'"/>';
+      var t=String.fromCharCode(65+ri)+' · '+lf(r.a)+' × '+lf(r.b);
+      if(across>fs*1.7&&along>t.length*fs*0.6){
+        var two=across>fs*3.4;
+        svg+='<text class="pl" x="'+cx+'" y="'+(two?cy-fs*0.15:cy+fs*0.35)+'" text-anchor="middle" font-size="'+fs+'" font-weight="600"'+tf+'>'+t+'</text>';
+        if(two) svg+='<text class="pl" x="'+cx+'" y="'+(cy+fs*1.05)+'" text-anchor="middle" font-size="'+(fs*0.85)+'" fill-opacity=".7"'+tf+'>sobra</text>';
+      }
+      svg+='</g>';
+    });
+    leftSplit(sh).small.forEach(function(r){
+      var x=m+r.x,y=m+r.y,w=r.w,h=r.h,vert=h>w*1.3,along=vert?h:w,across=vert?w:h,cx=x+w/2,cy=y+h/2,tf=vert?' transform="rotate(-90 '+cx+' '+cy+')"':'',t=lf(r.a)+' × '+lf(r.b);
+      svg+='<g><title>Rebarba '+t+' mm</title><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#e8a33a" fill-opacity=".55" stroke="#c27a0e" stroke-width="'+(fs*0.1)+'"/>';
+      if(across>fs*1.4&&along>t.length*fs*0.55) svg+='<text class="pl" x="'+cx+'" y="'+(cy+fs*0.3)+'" text-anchor="middle" font-size="'+(fs*0.8)+'"'+tf+'>'+t+'</text>';
+      svg+='</g>';
+    });
+    sh.placed.forEach(function(q){
+      var kx=m+q.x+q.w+CF.kerf/2, ky=m+q.y+q.h+CF.kerf/2, kw=Math.max(CF.kerf,fs*0.22);
+      svg+='<line x1="'+kx+'" y1="'+(m+q.y)+'" x2="'+kx+'" y2="'+(m+q.y+q.ph)+'" stroke="var(--warn)" stroke-opacity=".75" stroke-width="'+kw+'"/>'
+         +'<line x1="'+(m+q.x)+'" y1="'+ky+'" x2="'+(m+q.x+q.pw)+'" y2="'+ky+'" stroke="var(--warn)" stroke-opacity=".75" stroke-width="'+kw+'"/>';
+    });
+    var order=sh.placed.map(function(_,i){return i});
+    if(sel&&sel.s===si&&sh.placed[sel.i]) order.push(order.splice(sel.i,1)[0]);
+    order.forEach(function(i){
+      var q=sh.placed[i], x=m+q.x,y=m+q.y,w=q.w,h=q.h, on=!!(sel&&sel.s===si&&sel.i===i), b=!!bd[i];
+      var sc=b?'var(--warn)':(on?'var(--accent)':'var(--fg)');
+      svg+='<g class="pc" data-s="'+si+'" data-i="'+i+'"><title>'+esc(q.p.name)+' '+q.p.l+' × '+q.p.w+(q.rot?' (girada)':'')+'</title>'
+        +'<rect class="p" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="hsl('+hue(q.p.sig)+' 45% var(--pl))" stroke="'+sc+'" stroke-opacity="'+((b||on)?1:.55)+'" stroke-width="'+(fs*((b||on)?0.4:0.12))+'"/>';
+      if(q.p.fixed){
+        var gy=y+h-fs*0.5, gx1=x+fs*0.5, gx2=x+Math.min(w-fs*0.5,fs*5);
+        if(w>fs*6&&h>fs*2) svg+='<line x1="'+gx1+'" y1="'+gy+'" x2="'+gx2+'" y2="'+gy+'" stroke="var(--fg)" stroke-opacity=".6" stroke-width="'+(fs*0.12)+'"/>';
+      }
+      var t1=q.p.name, t2=q.p.l+' × '+q.p.w, vert=h>w*1.3, along=vert?h:w, across=vert?w:h, cx=x+w/2, cy=y+h/2;
+      if(across>fs*1.7&&along>fs*3){
+        var two=across>fs*3.4, maxch=Math.floor(along/(fs*0.58));
+        if(t1.length>maxch) t1=t1.slice(0,Math.max(2,maxch-1))+'…';
+        var tf=vert?' transform="rotate(-90 '+cx+' '+cy+')"':'';
+        svg+='<text class="pl" x="'+cx+'" y="'+(two?cy-fs*0.15:cy+fs*0.35)+'" text-anchor="middle" font-size="'+fs+'" font-weight="600"'+tf+'>'+esc(t1)+'</text>';
+        if(two&&t2.length<=maxch+2) svg+='<text class="pl" x="'+cx+'" y="'+(cy+fs*1.05)+'" text-anchor="middle" font-size="'+(fs*0.85)+'" style="font-family:var(--f-mono)"'+tf+'>'+t2+'</text>';
+      }
+      svg+='</g>';
+    });
+    return svg;
+  }
+
+    function fmt(n,d){ return n.toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+  function brl(n){ return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+  var lastText='';
+
+  function run(){
+    var W=+$('sl').value, H=+$('sw').value, kerf=Math.max(0,+$('kerf').value||0), m=Math.max(0,+$('marg').value||0), price=+$('price').value||0;
+    var out=$('out'), stats=$('stats');
+    mode=$('cutmode').value==='m'?'m':'g';
+    var list=expand();
+    lastSummary=null; curRes=null;
+    if(!(W>0&&H>0)){ out.innerHTML='<div class="warn">Informe o comprimento e a largura da chapa.</div>'; return; }
+    if(!list.length){ stats.innerHTML=''; out.innerHTML='<section class="panel"><h2>Plano de corte</h2><p class="sub">Adicione peças para gerar o plano.</p></section>'; lastText=''; return; }
+    var uw=W-2*m, uh=H-2*m;
+    if(uw<=0||uh<=0){ out.innerHTML='<div class="warn">O refilo é maior que a chapa.</div>'; return; }
+    var md=$('cutmode').value, rebuilt=false;
+    var key=JSON.stringify([W,H,kerf,m,md,parts.map(function(p){return [p.l,p.w,p.q,!!p.fixed]})]);
+    var res=null;
+    if(cache&&cache.key===key){
+      res=cache.res; var pm={}; list.forEach(function(p){ pm[p.pid+'-'+p.n]=p; });
+      res.sheets.forEach(function(sh){ sh.placed.forEach(function(q){ q.p=pm[q.p.pid+'-'+q.p.n]||q.p; }); });
+      res.unplaced=res.unplaced.map(function(p){ return pm[p.pid+'-'+p.n]||p; });
+    } else {
+      if(pendingLayout&&pendingLayout.k===key) res=restoreLayout(pendingLayout,list,kerf);
+      pendingLayout=null;
+      if(!res){ res=(md==='fl'||md==='fw')?shelfOpt(list,uw,uh,kerf,md==='fw'):optimize(list,uw,uh,kerf); sel=null; }
+      cache={key:key,res:res}; rebuilt=true;
+    }
+    CF={W:W,H:H,m:m,kerf:kerf,uw:uw,uh:uh}; curRes=res;
+    if(sel&&!(res.sheets[sel.s]&&res.sheets[sel.s].placed[sel.i])) sel=null;
+    var sheets=res.sheets, n=sheets.length;
+    var partArea=0; list.forEach(function(p){ if(res.unplaced.indexOf(p)<0) partArea+=p.l*p.w; });
+    var sheetArea=n*W*H;
+    var used = n? partArea/sheetArea*100 : 0;
+    var waste=(sheetArea-partArea)/1e6;
+    lastSummary={sheets:n,util:Math.round(used*10)/10,pieces:list.length-res.unplaced.length};
+    stats.innerHTML=
+      '<div class="stat"><b>'+n+'</b><span>chapas (mínimo teórico: '+Math.max(1,Math.ceil(partArea/(uw*uh)))+')</span></div>'+
+      '<div class="stat"><b>'+fmt(used,1)+'%</b><span>aproveitamento</span></div>'+
+      '<div class="stat"><b>'+fmt(waste,2)+' m²</b><span>sobra e perda</span></div>'+
+      '<div class="stat"><b>'+brl(n*price)+'</b><span>custo das chapas</span></div>';
+
+    var html='';
+    if(res.unplaced.length){
+      var names={}; res.unplaced.forEach(function(p){ names[p.name+' '+p.l+'×'+p.w]=(names[p.name+' '+p.l+'×'+p.w]||0)+1; });
+      html+='<div class="warn">Não cabem na chapa (área útil '+uw+' × '+uh+' mm): '+Object.keys(names).map(function(k){return esc(k)+' (×'+names[k]+')'}).join(', ')+'.</div>';
+    }
+    if(sheets.length) html+='<section class="panel"><div class="actions"><button type="button" id="pdfbtn" class="primary">Baixar PDF das chapas</button><button type="button" id="resetbtn">Refazer plano automático</button><span class="note" id="pdfmsg" aria-live="polite"></span></div><p class="note" style="margin:8px 0 0">Você pode mover e girar as peças direto no desenho. Veja como no guia rápido.</p></section>';
+    var title=$('mname').value.trim();
+    var txt='CORTESMART - PLANO DE CORTE\n'+(title?'Móvel: '+title+(($('mclient').value.trim())?' | Cliente: '+$('mclient').value.trim():'')+'\n':'')+'Material: '+$('mat').value+'\nChapa: '+W+' x '+H+' mm | Serra: '+sawObj().n+' ('+kerf+' mm) | Refilo: '+m+' mm | Corte: '+modeObj().s+'\nChapas: '+n+' | Aproveitamento: '+fmt(used,1)+'% | Custo: '+brl(n*price)+'\n';
+    sheets.forEach(function(sh,i){
+      var a=0; sh.placed.forEach(function(q){a+=q.p.l*q.p.w});
+      html+='<section class="panel sheetcard"><div class="sheethead">Chapa '+(i+1)+' de '+n+'<span>'+fmt(a/(W*H)*100,1)+'% aproveitada · '+sh.placed.length+' peças</span></div><div class="left" id="left'+i+'">'+leftHtml(sh)+'</div>'+'<svg class="sheetsvg" data-s="'+i+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Chapa '+(i+1)+'">'+sheetInner(sh,i)+'</svg><div class="tools" id="tools'+i+'">'+toolbar(i)+'</div></section>';
+      txt+='\nChapa '+(i+1)+' ('+fmt(a/(W*H)*100,1)+'%)\n';
+      txt+='  '+leftText(sh).replace(/\n/g,'\n  ')+'\n';
+      var groups={}, order=[];
+      sh.placed.slice().sort(function(a,b){return a.y-b.y||a.x-b.x}).forEach(function(q){
+        var k=q.p.sig; if(!groups[k]){ groups[k]=[]; order.push(k); } groups[k].push(q);
+      });
+      order.forEach(function(k){
+        var g=groups[k], p0=g[0].p;
+        txt+='  '+p0.name+' '+p0.l+' x '+p0.w+' ('+g.length+'x): '+g.map(function(q){return 'x='+Math.round(m+q.x)+' y='+Math.round(m+q.y)+(q.rot?' (girada)':'')}).join(' | ')+'\n';
+      });
+    });
+    var rows='';
+    parts.forEach(function(p,i){ var q=Math.floor(+p.q)||0; if(!q) return;
+      var placed=0; sheets.forEach(function(sh){sh.placed.forEach(function(x){ if(x.p.pid===i) placed++; })});
+      rows+='<tr><td>'+esc(p.name)+'</td><td class="m">'+p.l+' × '+p.w+'</td><td>'+q+'</td><td>'+placed+'</td><td>'+(p.fixed?'Fixo':'Livre')+'</td></tr>';
+    });
+    html+='<section class="panel"><h2>Lista de peças</h2><div class="tablewrap"><table class="listtable"><thead><tr><th>Peça</th><th>Medida (mm)</th><th>Pedido</th><th>No plano</th><th>Veio</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
+    html+='<section class="panel"><details><summary>Relatório em texto</summary><div class="row"><button type="button" id="copy" class="primary">Copiar relatório</button></div><pre id="rep">'+esc(txt)+'</pre></details></section>';
+    var od=out.querySelector('details'), wasOpen=od&&od.open;
+    out.innerHTML=html;
+    if(wasOpen){ var nd=out.querySelector('details'); if(nd) nd.open=true; }
+    if(rebuilt&&!isExample) persistDraft();
+    lastText=txt;
+    var cb=$('copy');
+    if(cb) cb.addEventListener('click',function(){
+      function fallback(){ var r=document.createRange(); r.selectNodeContents($('rep')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); cb.textContent='Texto selecionado, use Ctrl+C'; }
+      try{ navigator.clipboard.writeText(lastText).then(function(){ cb.textContent='Copiado'; },fallback); }catch(e){ fallback(); }
+    });
+  }
+
+  var timer=null;
+  function schedule(){ clearTimeout(timer); timer=setTimeout(run,500); }
+
+  /* ---------- móveis salvos ---------- */
+  function localItems(){
+    try{ var m=JSON.parse(localStorage.getItem('cortesmart.moveis')||'{}'); Object.keys(m).forEach(function(k){ m[k].id=k; }); return m; }catch(e){ return {}; }
+  }
+  function localWrite(map){
+    var o={}; Object.keys(map).forEach(function(k){ var r=Object.assign({},map[k]); delete r.id; o[k]=r; });
+    try{ localStorage.setItem('cortesmart.moveis',JSON.stringify(o)); }catch(e){}
+  }
+  function newId(){ return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+  function updateNote(){
+    $('storenote').textContent = store.db
+      ? 'Seus móveis ficam guardados na sua conta e aparecem em qualquer aparelho em que você abrir este sistema.'
+      : 'Seus móveis ficam guardados neste navegador. Se você limpar os dados do navegador, eles se perdem.'+(sb?' Entre na sua conta acima para guardá-los na nuvem.':'');
+  }
+
+  function writeRecord(id,rec){
+    if(store.db){
+      return store.db.collection(store.path).doc(id).set(rec).then(function(){ items[id]=Object.assign({id:id},rec); },function(){
+        var loc=localItems(); loc[id]=rec; localWrite(loc); items[id]=Object.assign({id:id},rec); throw new Error('conta');
+      });
+    }
+    var loc=localItems(); loc[id]=rec; localWrite(loc); items[id]=Object.assign({id:id},rec);
+    return Promise.resolve();
+  }
+  function removeRecord(id){
+    delete items[id];
+    if(store.db) return store.db.collection(store.path).doc(id).delete().catch(function(){});
+    var loc=localItems(); delete loc[id]; localWrite(loc);
+    return Promise.resolve();
+  }
+
+  function buildRecord(name){
+    return {kind:'movel',name:name,client:$('mclient').value.trim(),config:getConfig(),parts:copy(parts),summary:lastSummary,layout:layoutStr(),savedAt:new Date().toISOString()};
+  }
+  function saveCurrent(asNew){
+    var name=$('mname').value.trim();
+    if(!name){ go('plano'); $('mname').focus(); setStatusMsg('Dê um nome ao móvel para salvar.',true); return; }
+    clearTimeout(timer); run();
+    var id=(!asNew && cur.id)?cur.id:newId();
+    var rec=buildRecord(name);
+    var warn=false;
+    writeRecord(id,rec).catch(function(){ warn=true; }).then(function(){
+      cur.id=id; cur.savedAt=rec.savedAt; dirty=false; persistDraft();
+      refreshStatus();
+      if(warn) setStatusMsg('Não foi possível salvar na conta agora. O móvel foi salvo neste navegador.',true);
+      else if(sb&&!store.db) setStatusMsg('Salvo só neste navegador. Entre na sua conta (menu Móveis salvos) para guardar na nuvem.',true);
+      renderSaved();
+    });
+  }
+  function openItem(id){
+    var it=items[id]; if(!it) return;
+    cur={id:id,savedAt:it.savedAt||null}; parts=copy(it.parts||[]); isExample=false; cache=null; sel=null; pendingLayout=parseL(it.layout); $('exnote').hidden=true;
+    setConfig(it.config); $('mname').value=it.name||''; $('mclient').value=it.client||'';
+    dirty=false; renderParts(); persistDraft(); refreshStatus(); go('plano'); run();
+  }
+  function newItem(){
+    cur={id:null,savedAt:null}; parts=[]; isExample=false; cache=null; sel=null; pendingLayout=null; $('exnote').hidden=true; setConfig(DEFAULT_CFG);
+    $('mname').value=''; $('mclient').value=''; dirty=false; renderParts(); persistDraft(); refreshStatus(); go('plano'); run();
+    $('mname').focus();
+  }
+  function dupItem(id){
+    var it=items[id]; if(!it) return;
+    var rec=Object.assign({},it); delete rec.id; rec.name=(it.name||'Móvel')+' (cópia)'; rec.savedAt=new Date().toISOString();
+    writeRecord(newId(),rec).catch(function(){}).then(renderSaved);
+  }
+  function delItem(id){
+    if(pendingDelete!==id){
+      pendingDelete=id; clearTimeout(pendingTimer); pendingTimer=setTimeout(function(){ pendingDelete=null; renderSaved(); },4000); renderSaved(); return;
+    }
+    pendingDelete=null; clearTimeout(pendingTimer);
+    removeRecord(id).then(function(){
+      if(cur.id===id){ cur.id=null; cur.savedAt=null; dirty=true; persistDraft(); refreshStatus(); }
+      renderSaved();
+    });
+  }
+
+  function renderSaved(){
+    var ids=Object.keys(items).sort(function(a,b){ return String(items[b].savedAt||'').localeCompare(String(items[a].savedAt||'')); });
+    $('savedcount').textContent=ids.length;
+    var el=$('savedlist');
+    if(!ids.length){
+      el.innerHTML='<div class="empty"><p><strong>Nenhum móvel salvo ainda.</strong></p><p class="note">Monte o plano de corte e use Salvar móvel no menu. Ele aparece aqui para você abrir depois.</p><div class="row" style="justify-content:center"><a href="#plano"><button type="button">Ir para o plano de corte</button></a></div></div>';
+      return;
+    }
+    var h='<div class="cards">';
+    ids.forEach(function(id){
+      var it=items[id], s=it.summary, n=(it.parts||[]).reduce(function(a,p){return a+(+p.q||0)},0);
+      h+='<article class="panel mcard'+(cur.id===id?' current':'')+'">'
+        +'<h3>'+esc(it.name||'Sem nome')+'</h3>'
+        +(it.client?'<div class="meta">Cliente: '+esc(it.client)+'</div>':'')
+        +'<div class="nums">'+n+' peças'+(s?' · '+s.sheets+' chapa'+(s.sheets===1?'':'s')+' · '+fmt(s.util,1)+'%':'')+'</div>'
+        +'<div class="meta">Salvo em '+esc(fmtDate(it.savedAt))+(cur.id===id?' · aberto agora':'')+'</div>'
+        +'<div class="row"><button type="button" class="primary" data-act="open" data-id="'+esc(id)+'">Abrir</button>'
+        +'<button type="button" data-act="dup" data-id="'+esc(id)+'">Duplicar</button>'
+        +'<button type="button" class="danger" data-act="del" data-id="'+esc(id)+'">'+(pendingDelete===id?'Confirmar exclusão':'Excluir')+'</button></div>'
+        +'</article>';
+    });
+    h+='</div>';
+    el.innerHTML=h;
+  }
+
+  var CC=window.CORTESMART_CONFIG||{}, sb=null;
+  function accMsg(t,warn){ var e=$('accmsg'); e.textContent=t||''; e.classList.toggle('dirty',!!warn); }
+  function ptErr(m){
+    m=String(m||'');
+    if(/Invalid login/i.test(m)) return 'E-mail ou senha incorretos.';
+    if(/not confirmed/i.test(m)) return 'Confirme seu e-mail pelo link que enviamos antes de entrar.';
+    if(/already registered/i.test(m)) return 'Este e-mail já tem conta. Use Entrar.';
+    if(/at least 6|weak/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
+    if(/rate limit/i.test(m)) return 'Muitas tentativas. Espere um pouco e tente de novo.';
+    return 'Não foi possível concluir: '+m;
+  }
+  function sbAdapter(uid){
+    return {collection:function(){ return {
+      doc:function(id){ return {
+        set:function(rec){ return sb.from('moveis').upsert({id:id,user_id:uid,nome:rec.name||'',cliente:rec.client||'',dados:rec,atualizado_em:rec.savedAt||new Date().toISOString()},{onConflict:'user_id,id'}).then(function(r){ if(r.error) throw r.error; }); },
+        delete:function(){ return sb.from('moveis').delete().eq('id',id).eq('user_id',uid).then(function(r){ if(r.error) throw r.error; }); }
+      }; },
+      onSnapshot:function(cb,err){
+        sb.from('moveis').select('id,dados').order('atualizado_em',{ascending:false}).then(function(r){
+          if(r.error){ err(r.error); return; }
+          cb({metadata:{fromCache:false},docs:r.data.map(function(x){ return {id:x.id,data:function(){ return x.dados; }}; })});
+        });
+        return function(){};
+      }
+    }; }};
+  }
+  function applySession(sess){
+    if(sess&&sess.user){
+      store.db=sbAdapter(sess.user.id); store.uid=sess.user.id; store.path='moveis';
+      $('accin').hidden=true; $('accout').hidden=false; $('accwho').textContent='Conectado como '+sess.user.email+'.'; $('accbtn').textContent='Conta';
+      store.db.collection('moveis').onSnapshot(function(snap){
+        var next={}; snap.docs.forEach(function(d){ var x=d.data(); if(x&&x.kind==='movel') next[d.id]=Object.assign({},x,{id:d.id}); });
+        items=next; updateNote(); renderSaved(); migrateLocal();
+      },function(){ store.db=null; items=localItems(); updateNote(); renderSaved(); accMsg('Não foi possível carregar seus móveis da nuvem.',true); });
+    } else {
+      store.db=null; store.uid=null; items=localItems();
+      $('accin').hidden=false; $('accout').hidden=true; $('accbtn').textContent='Entrar'; updateNote(); renderSaved();
+    }
+  }
+  function connectSupabase(){
+    sb=window.supabase.createClient(CC.supabaseUrl,CC.supabaseKey);
+    $('accpanel').hidden=false; $('accbtn').hidden=false;
+    sb.auth.onAuthStateChange(function(ev,sess){ if(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'||ev==='SIGNED_OUT') setTimeout(function(){ applySession(sess); },0); });
+    $('login').addEventListener('click',function(){
+      accMsg('Entrando…');
+      sb.auth.signInWithPassword({email:$('accmail').value.trim(),password:$('accpass').value}).then(function(r){ if(r.error) accMsg(ptErr(r.error.message),true); else { accMsg(''); $('accpass').value=''; } });
+    });
+    $('signup').addEventListener('click',function(){
+      accMsg('Criando conta…');
+      sb.auth.signUp({email:$('accmail').value.trim(),password:$('accpass').value,options:{emailRedirectTo:location.origin+location.pathname}}).then(function(r){
+        if(r.error) accMsg(ptErr(r.error.message),true);
+        else if(!r.data.session) accMsg('Conta criada. Enviamos um link de confirmação para o seu e-mail. Confirme e depois use Entrar.');
+        else accMsg('');
+      });
+    });
+    $('logout').addEventListener('click',function(){ sb.auth.signOut(); });
+    $('accpass').addEventListener('keydown',function(e){ if(e.key==='Enter') $('login').click(); });
+  }
+  function connectDb(){
+    if(!window.claude||!window.claude.use) return;
+    Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
+      var db=r[0], user=r[1]; if(!db||!user) return;
+      return user.id().then(function(uid){
+        if(!uid) return;
+        store.db=db; store.uid=uid; store.path='data/users/'+uid;
+        var migrated=false;
+        db.collection(store.path).onSnapshot(function(snap){
+          var next={};
+          snap.docs.forEach(function(d){ var x=d.data(); if(x&&x.kind==='movel') next[d.id]=Object.assign({},x,{id:d.id}); });
+          items=next; updateNote(); renderSaved();
+          if(!migrated && !snap.metadata.fromCache){ migrated=true; migrateLocal(); }
+        },function(){ store.db=null; items=localItems(); updateNote(); renderSaved(); });
+      });
+    }).catch(function(){});
+  }
+  function migrateLocal(){
+    var loc=localItems(), ids=Object.keys(loc).filter(function(id){ return !items[id]; });
+    if(!ids.length) return;
+    var p=Promise.resolve();
+    ids.forEach(function(id){ var rec=Object.assign({},loc[id]); delete rec.id; p=p.then(function(){ return store.db.collection(store.path).doc(id).set(rec).then(function(){ items[id]=Object.assign({id:id},rec); }); }); });
+    p.then(function(){ try{ localStorage.removeItem('cortesmart.moveis'); }catch(e){} renderSaved(); }).catch(function(){});
+  }
+
+  /* ---------- menu e telas ---------- */
+  function route(){
+    var v=(location.hash||'').replace('#','')==='moveis'?'moveis':'plano';
+    $('view-plano').hidden=(v!=='plano'); $('view-moveis').hidden=(v!=='moveis');
+    $('nav-plano').setAttribute('aria-current',v==='plano'?'page':'false');
+    $('nav-moveis').setAttribute('aria-current',v==='moveis'?'page':'false');
+    if(v==='moveis') renderSaved();
+  }
+  function go(v){ if(location.hash!=='#'+v) location.hash=v; else route(); }
+  window.addEventListener('hashchange',route);
+
+  /* ---------- eventos ---------- */
+  $('parts').addEventListener('input',function(e){
+    var t=e.target, tr=t.closest('tr'); if(!tr||!t.dataset.k) return;
+    var p=parts[+tr.dataset.i], k=t.dataset.k;
+    if(k==='name') p.name=t.value; else if(k==='fixed') p.fixed=t.value==='1'; else p[k]=parseFloat(t.value)||0;
+    markDirty(); schedule();
+  });
+  $('parts').addEventListener('click',function(e){
+    var b=e.target.closest('[data-del]'); if(!b) return;
+    parts.splice(+b.dataset.del,1); markDirty(); renderParts(); run();
+  });
+  $('add').addEventListener('click',function(){
+    parts.push({name:'Nova peça',l:500,w:300,q:1,fixed:false}); markDirty(); renderParts(); run();
+    var i=parts.length-1; var el=$('pn'+i); if(el){ el.focus(); el.select(); }
+  });
+  $('example').addEventListener('click',function(){
+    parts=copy(EX); isExample=true; $('exnote').hidden=false; $('mname').value=$('mname').value||EX_NAME;
+    dirty=true; persistDraft(); refreshStatus(); renderParts(); run();
+  });
+  $('clear').addEventListener('click',function(){ parts=[]; markDirty(); renderParts(); run(); });
+  $('saw').innerHTML=SAWS.map(function(x){ return '<option value="'+x.id+'">'+x.n+(x.k!=null?' · '+String(x.k).replace('.',',')+' mm':'')+'</option>'; }).join('');
+  $('cutmode').innerHTML=MODES.map(function(x){ return '<option value="'+x.id+'">'+x.n+'</option>'; }).join('');
+  $('helpsaws').innerHTML=SAWS.map(function(x){ return '<li><b>'+x.n+(x.k!=null?' ('+String(x.k).replace('.',',')+' mm)':'')+':</b> '+x.d+'</li>'; }).join('');
+  $('helpmodes').innerHTML=MODES.map(function(x){ return '<li><b>'+x.n+':</b> '+x.d+'</li>'; }).join('');
+  $('saw').addEventListener('input',function(){ var x=sawObj(); if(x.k!=null) $('kerf').value=x.k; updateHints(); });
+  $('kerf').addEventListener('input',function(){ var x=sawObj(); if(x.k!=null&&x.k!==parseFloat($('kerf').value)) $('saw').value='custom'; updateHints(); });
+  $('cutmode').addEventListener('input',updateHints);
+  $('out').addEventListener('pointerdown',function(e){
+    var g=e.target.closest&&e.target.closest('g.pc');
+    if(!g){ if(e.target.closest&&e.target.closest('svg.sheetsvg')) select(null); return; }
+    var si=+g.dataset.s, i=+g.dataset.i, sv=g.ownerSVGElement, q=curRes.sheets[si].placed[i], pt=svgPt(sv,e);
+    select({s:si,i:i});
+    drag={sv:sv,si:si,i:i,ox:pt.x-q.x,oy:pt.y-q.y,sx:q.x,sy:q.y,moved:false,id:e.pointerId};
+    try{ sv.setPointerCapture(e.pointerId); }catch(x){}
+    e.preventDefault();
+  });
+  $('out').addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    var sh=curRes.sheets[drag.si], q=sh.placed[drag.i], pt=svgPt(drag.sv,e), nx=pt.x-drag.ox, ny=pt.y-drag.oy;
+    if(!drag.moved&&Math.hypot(nx-drag.sx,ny-drag.sy)<CF.W/300) return;
+    drag.moved=true; var sn=snap(sh,drag.i,nx,ny,q); q.x=sn.x; q.y=sn.y; refreshSheet(drag.si);
+  });
+  function endDrag(e){ if(!drag||e.pointerId!==drag.id) return; var d=drag; drag=null; if(d.moved){ markDirty(); run(); } }
+  $('out').addEventListener('pointerup',endDrag); $('out').addEventListener('pointercancel',endDrag);
+  $('out').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.rot) rotateSel();
+    else if(b.id==='pdfbtn') exportPdf();
+    else if(b.id==='resetbtn'){ cache=null; pendingLayout=null; sel=null; markDirty(); run(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(!sel||!curRes||$('view-plano').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||'')) return;
+    if(e.key==='Escape'){ select(null); return; }
+    if(e.key==='r'||e.key==='R'){ e.preventDefault(); rotateSel(); return; }
+    var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!d) return;
+    e.preventDefault(); var q=curRes.sheets[sel.s].placed[sel.i], st=e.shiftKey?10:1; q.x+=d[0]*st; q.y+=d[1]*st; refreshSheet(sel.s);
+    clearTimeout(nudgeT); nudgeT=setTimeout(function(){ markDirty(); run(); },400);
+  });
+  CFG_IDS.forEach(function(id){ $(id).addEventListener('input',function(){ markDirty(); schedule(); }); });
+  ['mname','mclient'].forEach(function(id){ $(id).addEventListener('input',function(){ markDirty(); }); });
+  $('savebtn').addEventListener('click',function(){ saveCurrent(false); });
+  $('savebtn2').addEventListener('click',function(){ saveCurrent(false); });
+  $('saveas').addEventListener('click',function(){ saveCurrent(true); });
+  $('newbtn').addEventListener('click',newItem);
+  $('savedlist').addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]'); if(!b) return;
+    var id=b.dataset.id, act=b.dataset.act;
+    if(act==='open') openItem(id); else if(act==='dup') dupItem(id); else if(act==='del') delItem(id);
+  });
+
+  /* ---------- início ---------- */
+  setConfig(initCfg);
+  $('mname').value=initName; $('mclient').value=initClient;
+  $('exnote').hidden=!isExample; $('help').open=!draft;
+  items=localItems();
+  updateNote(); renderParts(); refreshStatus(); route(); renderSaved(); run();
+  if(CC.supabaseUrl&&CC.supabaseKey&&window.supabase) connectSupabase(); else connectDb();
+})();
+</script>
+
+</body></html>
